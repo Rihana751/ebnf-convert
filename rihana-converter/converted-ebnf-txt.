@@ -1,0 +1,25 @@
+=== AssignStmt.ebnf.txt ===
+stmt     ::= id '=' expr ';'
+expr     ::= id '+' number
+id       ::= 'a' | 'b' | 'x' | 'y'
+number   ::= '1' | '2' | '3'
+
+
+=== Chemical.ebnf.txt ===
+form   ::= cmp ion?
+cmp    ::= ( term num? )+
+term   ::= elem | '(' cmp ')'
+elem   ::= 'H' | 'He' | 'Li' | 'Be' | 'B' | 'C'
+ion    ::= ( ionNum? '+' ) | ( ionNum? '-' )
+ionNum ::= '2' | '3' | '4'
+num    ::= '1' | ionNum
+
+
+=== Block.ebnf.txt ===
+block ::= stmt | '{' stmt* '}'
+stmt  ::= expr ';'
+        | 'if' '(' expr ')' block
+        | 'while' '(' expr ')' block
+        | 'do' block 'while' '(' expr ')' ';'
+        | block
+expr  ::= ( ID | CONST ) ( ( '+' | '-' | '*' ) expr )*
